@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Items — Browse All Dishes | Tomato</title>
+  <meta name="description" content="Browse all food items across restaurants on Tomato. Filter by cuisine, veg/non-veg, price range and more." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <script>tailwind.config = { theme: { extend: { colors: { tomato: '#FF4747', 'tomato-dark': '#e03333' } } } }</script>
+</head>
+<body class="bg-gray-50">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a href="index.html" class="logo-text flex items-center gap-1">🍅 Tomato</a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="text-gray-600 hover:text-tomato text-sm font-medium transition-colors">Home</a>
+        <a href="restaurants.html" class="text-gray-600 hover:text-tomato text-sm font-medium transition-colors">Restaurants</a>
+        <a href="food.html" class="font-semibold text-tomato text-sm">Food Items</a>
+        <a href="about.html" class="text-gray-600 hover:text-tomato text-sm font-medium transition-colors">About Us</a>
+      </div>
+      <button onclick="openCart()" class="relative flex items-center gap-2 bg-tomato text-white px-4 py-2 rounded-xl font-semibold text-sm hover:bg-tomato-dark transition-all hover:shadow-lg hover:shadow-red-200">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        Cart
+        <span class="cart-badge absolute -top-2 -right-2 bg-white text-tomato text-xs font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-tomato" style="display:none">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="bg-gradient-to-br from-gray-900 to-gray-800 text-white py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h1 class="text-3xl font-black mb-1">All Food Items 🍴</h1>
+    <p class="text-gray-400 mb-6">Explore every dish from every restaurant in one place</p>
+    <div class="search-container flex bg-white rounded-xl overflow-hidden shadow-xl max-w-xl">
+      <div class="flex items-center pl-4 text-gray-400">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </div>
+      <input id="foodSearch" type="text" placeholder="Search dishes, e.g. Biryani, Pizza..." class="flex-1 px-3 py-3 text-gray-800 text-sm bg-transparent" oninput="applyFilters()" />
+    </div>
+  </div>
+</div>
+
+<!-- FILTERS BAR -->
+<div class="bg-white border-b border-gray-200 sticky top-16 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap gap-3 items-center">
+    <!-- Category -->
+    <div class="flex gap-2 overflow-x-auto pb-1">
+      <button onclick="setCat('all')" data-fcat="all" class="fcat-btn bg-tomato text-white border border-tomato text-xs font-bold px-3 py-1.5 rounded-lg flex-shrink-0 transition-all">All</button>
+      <button onclick="setCat('burger')" data-fcat="burger" class="fcat-btn bg-white text-gray-600 border border-gray-200 text-xs font-bold px-3 py-1.5 rounded-lg flex-shrink-0 hover:bg-tomato hover:text-white hover:border-tomato transition-all">🍔 Burgers</button>
+      <button onclick="setCat('pizza')" data-fcat="pizza" class="fcat-btn bg-white text-gray-600 border border-gray-200 text-xs font-bold px-3 py-1.5 rounded-lg flex-shrink-0 hover:bg-tomato hover:text-white hover:border-tomato transition-all">🍕 Pizza</button>
+      <button onclick="setCat('indian')" data-fcat="indian" class="fcat-btn bg-white text-gray-600 border border-gray-200 text-xs font-bold px-3 py-1.5 rounded-lg flex-shrink-0 hover:bg-tomato hover:text-white hover:border-tomato transition-all">🍛 Indian</button>
+      <button onclick="setCat('chinese')" data-fcat="chinese" class="fcat-btn bg-white text-gray-600 border border-gray-200 text-xs font-bold px-3 py-1.5 rounded-lg flex-shrink-0 hover:bg-tomato hover:text-white hover:border-tomato transition-all">🥡 Chinese</button>
+      <button onclick="setCat('japanese')" data-fcat="japanese" class="fcat-btn bg-white text-gray-600 border border-gray-200 text-xs font-bold px-3 py-1.5 rounded-lg flex-shrink-0 hover:bg-tomato hover:text-white hover:border-tomato transition-all">🍣 Japanese</button>
+      <button onclick="setCat('mexican')" data-fcat="mexican" class="fcat-btn bg-white text-gray-600 border border-gray-200 text-xs font-bold px-3 py-1.5 rounded-lg flex-shrink-0 hover:bg-tomato hover:text-white hover:border-tomato transition-all">🌮 Mexican</button>
+    </div>
+    <div class="flex gap-3 ml-auto">
+      <!-- Veg toggle -->
+      <label class="flex items-center gap-2 border border-gray-200 bg-gray-50 px-3 py-1.5 rounded-lg cursor-pointer text-xs font-bold text-gray-700">
+        <input type="checkbox" id="vegFilter" onchange="applyFilters()" class="accent-green-500 w-3.5 h-3.5" /> Veg Only
+      </label>
+      <!-- Price sort -->
+      <select id="priceSort" onchange="applyFilters()" class="border border-gray-200 bg-gray-50 text-gray-700 text-xs font-bold px-3 py-1.5 rounded-lg focus:outline-none">
+        <option value="">Sort: Default</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="bestseller">Bestsellers First</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <p id="resultCount" class="text-sm text-gray-500 font-medium mb-6"></p>
+  <div id="foodGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+  <div id="noResults" class="hidden text-center py-20">
+    <span class="text-6xl">🔍</span>
+    <p class="mt-4 text-gray-500 font-semibold">No food items match your filters.</p>
+    <button onclick="resetAll()" class="mt-3 text-tomato font-semibold hover:underline text-sm">Clear all filters</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer-gradient text-white py-8">
+  <div class="max-w-7xl mx-auto px-4 text-center">
+    <p class="logo-text mb-2">🍅 Tomato</p>
+    <p class="text-gray-400 text-sm">© 2026 Tomato Food Delivery. Made with ❤️ in India.</p>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="flex items-center justify-between p-5 border-b">
+    <h3 class="font-black text-lg text-gray-900 flex items-center gap-2">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF4747" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Your Cart
+    </h3>
+    <button onclick="closeCart()" class="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center hover:bg-gray-200">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+  <div id="cartFooter" class="hidden border-t p-5">
+    <div class="space-y-2 mb-4 text-sm">
+      <div class="flex justify-between text-gray-600"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+      <div class="flex justify-between text-gray-600"><span>Delivery Fee</span><span class="text-green-600 font-medium">₹29</span></div>
+      <div class="flex justify-between font-black text-gray-900 text-base pt-2 border-t"><span>Total</span><span id="cartTotal">₹29</span></div>
+    </div>
+    <a href="cart.html" class="block w-full bg-tomato text-white text-center py-3.5 rounded-xl font-bold text-sm hover:bg-tomato-dark transition-all">Proceed to Checkout →</a>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script>
+  window.addEventListener('scroll', () => document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 10));
+
+  // Build flat list of all food items with restaurant info
+  const allItems = [];
+  restaurants.forEach(r => {
+    r.menu.forEach(item => {
+      allItems.push({ ...item, restaurantId: r.id, restaurantName: r.name, restaurantCat: r.category });
+    });
+  });
+
+  let activeCat = 'all';
+
+  function setCat(cat) {
+    activeCat = cat;
+    document.querySelectorAll('.fcat-btn').forEach(b => {
+      const isActive = b.dataset.fcat === cat;
+      b.classList.toggle('bg-tomato', isActive);
+      b.classList.toggle('text-white', isActive);
+      b.classList.toggle('border-tomato', isActive);
+      b.classList.toggle('bg-white', !isActive);
+      b.classList.toggle('text-gray-600', !isActive);
+      b.classList.toggle('border-gray-200', !isActive);
+    });
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const q = document.getElementById('foodSearch').value.trim().toLowerCase();
+    const vegOnly = document.getElementById('vegFilter').checked;
+    const sort = document.getElementById('priceSort').value;
+
+    let list = [...allItems];
+    if (activeCat !== 'all') list = list.filter(i => i.restaurantCat === activeCat);
+    if (q) list = list.filter(i => i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q) || i.restaurantName.toLowerCase().includes(q));
+    if (vegOnly) list = list.filter(i => i.isVeg);
+    if (sort === 'low') list.sort((a,b) => a.price - b.price);
+    else if (sort === 'high') list.sort((a,b) => b.price - a.price);
+    else if (sort === 'bestseller') list.sort((a,b) => (b.isBestseller ? 1 : 0) - (a.isBestseller ? 1 : 0));
+
+    renderGrid(list);
+  }
+
+  function resetAll() {
+    document.getElementById('foodSearch').value = '';
+    document.getElementById('vegFilter').checked = false;
+    document.getElementById('priceSort').value = '';
+    setCat('all');
+  }
+
+  function getQty(itemId) { const c = cart.find(x => x.itemId === itemId); return c ? c.qty : 0; }
+
+  function renderGrid(list) {
+    const grid = document.getElementById('foodGrid');
+    const noRes = document.getElementById('noResults');
+    document.getElementById('resultCount').textContent = `${list.length} item${list.length !== 1 ? 's' : ''} found`;
+    if (!list.length) { grid.innerHTML = ''; noRes.classList.remove('hidden'); return; }
+    noRes.classList.add('hidden');
+
+    grid.innerHTML = list.map(item => `
+      <div class="menu-card bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm flex flex-col animate-fade">
+        <div class="relative overflow-hidden h-44 cursor-pointer" onclick="window.location='restaurant-detail.html?id=${item.restaurantId}'">
+          <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110" loading="lazy" />
+          ${item.isBestseller ? `<div class="absolute top-2 left-2 bg-orange-500 text-white text-xs font-bold px-2 py-0.5 rounded-md">⭐ Bestseller</div>` : ''}
+        </div>
+        <div class="p-4 flex flex-col flex-1">
+          <div class="flex items-center gap-1.5 mb-1">
+            <div class="${item.isVeg ? 'veg-dot' : 'nonveg-dot'}"><div class="${item.isVeg ? 'veg-dot-inner' : 'nonveg-dot-inner'}"></div></div>
+            <span class="text-gray-400 text-xs">|</span>
+            <a href="restaurant-detail.html?id=${item.restaurantId}" class="text-xs text-tomato font-semibold hover:underline truncate">${item.restaurantName}</a>
+          </div>
+          <h3 class="font-bold text-gray-900 text-sm leading-snug mb-1">${item.name}</h3>
+          <p class="text-gray-400 text-xs leading-relaxed mb-3 line-clamp-2 flex-1">${item.desc}</p>
+          <div class="flex items-center justify-between mt-auto">
+            <span class="font-black text-gray-900 text-base">₹${item.price}</span>
+            <div id="fctrl-${item.id}">
+              ${getQty(item.id) === 0
+                ? `<button class="add-btn text-xs px-3 py-1.5" onclick="fAdd(${item.restaurantId}, ${item.id})">ADD</button>`
+                : `<div class="flex items-center gap-1.5"><button class="qty-btn" style="width:28px;height:28px;font-size:1rem" onclick="fRemove(${item.id})">−</button><span class="qty-display text-sm">${getQty(item.id)}</span><button class="qty-btn" style="width:28px;height:28px;font-size:1rem" onclick="fAdd(${item.restaurantId}, ${item.id})">+</button></div>`
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function fAdd(rId, itemId) { addToCart(rId, itemId); refreshFCtrl(itemId); }
+  function fRemove(itemId) { removeFromCart(itemId); refreshFCtrl(itemId); }
+  function refreshFCtrl(itemId) {
+    const el = document.getElementById(`fctrl-${itemId}`);
+    if (!el) return;
+    const item = allItems.find(i => i.id === itemId);
+    const qty = getQty(itemId);
+    el.innerHTML = qty === 0
+      ? `<button class="add-btn text-xs px-3 py-1.5" onclick="fAdd(${item.restaurantId}, ${itemId})">ADD</button>`
+      : `<div class="flex items-center gap-1.5"><button class="qty-btn" style="width:28px;height:28px;font-size:1rem" onclick="fRemove(${itemId})">−</button><span class="qty-display text-sm">${qty}</span><button class="qty-btn" style="width:28px;height:28px;font-size:1rem" onclick="fAdd(${item.restaurantId}, ${itemId})">+</button></div>`;
+  }
+
+  // Cart
+  function openCart() { document.getElementById('cartOverlay').classList.add('open'); document.getElementById('cartSidebar').classList.add('open'); renderCartSidebar(); }
+  function closeCart() { document.getElementById('cartOverlay').classList.remove('open'); document.getElementById('cartSidebar').classList.remove('open'); }
+  function renderCartSidebar() {
+    const container = document.getElementById('cartItems');
+    const footer = document.getElementById('cartFooter');
+    if (!cart.length) {
+      container.innerHTML = `<div class="flex flex-col items-center justify-center h-full text-center py-16"><span class="text-6xl mb-4">🛒</span><p class="text-gray-500 font-medium">Your cart is empty</p></div>`;
+      footer.classList.add('hidden'); return;
+    }
+    footer.classList.remove('hidden');
+    container.innerHTML = cart.map(item => `
+      <div class="flex items-center gap-3 bg-gray-50 rounded-xl p-3">
+        <img src="${item.image}" class="w-14 h-14 rounded-lg object-cover flex-shrink-0" />
+        <div class="flex-1 min-w-0">
+          <p class="font-semibold text-gray-900 text-sm truncate">${item.name}</p>
+          <p class="text-gray-500 text-xs">${item.restaurantName}</p>
+          <p class="text-tomato font-bold text-sm mt-0.5">₹${item.price * item.qty}</p>
+        </div>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <button class="qty-btn" onclick="fRemove(${item.itemId}); renderCartSidebar()">−</button>
+          <span class="qty-display">${item.qty}</span>
+          <button class="qty-btn" onclick="fAdd(${item.restaurantId}, ${item.itemId}); renderCartSidebar()">+</button>
+        </div>
+      </div>
+    `).join('');
+    const sub = getCartTotal();
+    document.getElementById('cartSubtotal').textContent = `₹${sub}`;
+    document.getElementById('cartTotal').textContent = `₹${sub + 29}`;
+  }
+
+  // Init — check URL param
+  window.addEventListener('DOMContentLoaded', () => {
+    const p = new URLSearchParams(window.location.search);
+    const cat = p.get('cat');
+    if (cat) setCat(cat); else applyFilters();
+  });
+</script>
+</body>
+</html>

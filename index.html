@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tomato — Food Delivery | Order from Top Restaurants</title>
+  <meta name="description" content="Tomato is India's #1 food delivery app. Order from top restaurants near you and get fresh food delivered in 30 minutes." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tomato: '#FF4747',
+            'tomato-dark': '#e03333',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50">
+
+<!-- ============ NAVBAR ============ -->
+<nav class="navbar">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href="index.html" class="logo-text flex items-center gap-1">
+        🍅 Tomato
+      </a>
+      <!-- Nav Links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="font-semibold text-tomato text-sm">Home</a>
+        <a href="restaurants.html" class="text-gray-600 hover:text-tomato text-sm font-medium transition-colors">Restaurants</a>
+        <a href="food.html" class="text-gray-600 hover:text-tomato text-sm font-medium transition-colors">Food Items</a>
+        <a href="about.html" class="text-gray-600 hover:text-tomato text-sm font-medium transition-colors">About Us</a>
+      </div>
+      <!-- Right Section -->
+      <div class="flex items-center gap-3">
+        <!-- Location -->
+        <button class="hidden lg:flex items-center gap-1.5 text-sm text-gray-600 hover:text-tomato transition-colors font-medium">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          New Delhi
+        </button>
+        <!-- Cart -->
+        <button onclick="openCart()" class="relative flex items-center gap-2 bg-tomato text-white px-4 py-2 rounded-xl font-semibold text-sm hover:bg-tomato-dark transition-all hover:shadow-lg hover:shadow-red-200">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          Cart
+          <span class="cart-badge absolute -top-2 -right-2 bg-white text-tomato text-xs font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-tomato" style="display:none">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero-gradient relative overflow-hidden min-h-[520px] flex items-center">
+  <!-- BG Blobs -->
+  <div class="absolute top-10 right-20 w-72 h-72 rounded-full opacity-10" style="background: radial-gradient(circle, #ff4747, transparent)"></div>
+  <div class="absolute bottom-0 left-10 w-56 h-56 rounded-full opacity-10" style="background: radial-gradient(circle, #ff6b35, transparent)"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid md:grid-cols-2 gap-12 items-center w-full">
+    <!-- Left -->
+    <div class="text-white animate-slide-up">
+      <span class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white text-xs font-semibold px-3 py-1.5 rounded-full mb-5">
+        <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+        Order Now — 30 min delivery
+      </span>
+      <h1 class="hero-main font-black leading-tight mb-4" style="font-family: 'Poppins', sans-serif; font-size: 3.5rem;">
+        Hungry? <br/>
+        <span style="color: #FF4747;">Tomato</span> delivers!
+      </h1>
+      <p class="text-gray-300 text-lg mb-8 leading-relaxed">
+        From your favourite local restaurant to world cuisine — fresh, hot food delivered to your doorstep in minutes.
+      </p>
+      <!-- Search Bar -->
+      <div class="search-container flex bg-white rounded-2xl overflow-hidden shadow-2xl max-w-lg">
+        <div class="flex items-center pl-4 text-gray-400">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </div>
+        <input id="heroSearch" type="text" placeholder="Search for restaurant, dish..." 
+          class="flex-1 px-3 py-4 text-gray-800 font-medium text-sm bg-transparent"
+          onkeydown="if(event.key==='Enter') doSearch()" />
+        <button onclick="doSearch()" class="bg-tomato text-white px-6 font-semibold text-sm hover:bg-tomato-dark transition-colors m-1.5 rounded-xl">
+          Search
+        </button>
+      </div>
+      <!-- Quick links -->
+      <div class="flex flex-wrap gap-3 mt-5">
+        <span class="text-gray-400 text-sm">Popular:</span>
+        <a href="food.html?cat=pizza" class="text-white/80 hover:text-white text-sm underline underline-offset-2 cursor-pointer">Pizza</a>
+        <a href="food.html?cat=burger" class="text-white/80 hover:text-white text-sm underline underline-offset-2 cursor-pointer">Burgers</a>
+        <a href="food.html?cat=biryani" class="text-white/80 hover:text-white text-sm underline underline-offset-2 cursor-pointer">Biryani</a>
+        <a href="food.html?cat=sushi" class="text-white/80 hover:text-white text-sm underline underline-offset-2 cursor-pointer">Sushi</a>
+      </div>
+    </div>
+    <!-- Right — Floating food cards -->
+    <div class="hidden md:flex justify-center relative h-80">
+      <div class="hero-floating absolute top-0 right-8 bg-white rounded-2xl p-4 shadow-2xl w-48 flex items-center gap-3">
+        <span class="text-3xl">🍕</span>
+        <div>
+          <p class="font-bold text-gray-800 text-sm">Pizza Palace</p>
+          <p class="text-xs text-gray-500">⭐ 4.7 · 25-35 min</p>
+        </div>
+      </div>
+      <div class="hero-floating absolute top-24 left-0 bg-white rounded-2xl p-4 shadow-2xl w-48 flex items-center gap-3" style="animation-delay: 1s">
+        <span class="text-3xl">🍔</span>
+        <div>
+          <p class="font-bold text-gray-800 text-sm">Burger Barn</p>
+          <p class="text-xs text-gray-500">⭐ 4.5 · 20-30 min</p>
+        </div>
+      </div>
+      <div class="hero-floating absolute bottom-0 right-0 bg-white rounded-2xl p-4 shadow-2xl w-48 flex items-center gap-3" style="animation-delay: 0.5s">
+        <span class="text-3xl">🍱</span>
+        <div>
+          <p class="font-bold text-gray-800 text-sm">Spice Garden</p>
+          <p class="text-xs text-gray-500">⭐ 4.3 · 30-45 min</p>
+        </div>
+      </div>
+      <div class="hero-floating absolute top-12 right-44 bg-tomato text-white rounded-2xl p-4 shadow-2xl" style="animation-delay: 1.5s">
+        <p class="font-black text-2xl">6+</p>
+        <p class="text-xs font-medium opacity-80">Restaurants</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROMO STRIP ============ -->
+<div class="promo-banner text-white py-3">
+  <div class="max-w-7xl mx-auto px-4 flex flex-wrap justify-center gap-8 text-sm font-semibold">
+    <span class="flex items-center gap-2">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      Free delivery on first order
+    </span>
+    <span class="flex items-center gap-2">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      30 min guaranteed delivery
+    </span>
+    <span class="flex items-center gap-2">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Safe & hygienic delivery
+    </span>
+    <span class="flex items-center gap-2">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      Cashback & Rewards
+    </span>
+  </div>
+</div>
+
+<!-- ============ CATEGORIES ============ -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <h2 class="text-2xl font-black text-gray-900">What are you craving?</h2>
+      <p class="text-gray-500 text-sm mt-1">Filter by your favourite cuisine</p>
+    </div>
+    <a href="food.html" class="text-tomato font-semibold text-sm hover:underline flex items-center gap-1">
+      See all
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </a>
+  </div>
+
+  <div class="flex gap-3 overflow-x-auto pb-2 scrollbar-hide" id="categoryRow">
+    <button onclick="filterByCategory('all')" data-cat="all" class="category-pill active flex-shrink-0 flex flex-col items-center gap-2 bg-white border border-gray-200 rounded-2xl px-5 py-4 shadow-sm">
+      <span class="text-3xl">🍽️</span>
+      <span class="text-xs font-semibold text-gray-700 whitespace-nowrap">All</span>
+    </button>
+    <button onclick="filterByCategory('burger')" data-cat="burger" class="category-pill flex-shrink-0 flex flex-col items-center gap-2 bg-white border border-gray-200 rounded-2xl px-5 py-4 shadow-sm">
+      <span class="text-3xl">🍔</span>
+      <span class="text-xs font-semibold text-gray-700 whitespace-nowrap">Burgers</span>
+    </button>
+    <button onclick="filterByCategory('pizza')" data-cat="pizza" class="category-pill flex-shrink-0 flex flex-col items-center gap-2 bg-white border border-gray-200 rounded-2xl px-5 py-4 shadow-sm">
+      <span class="text-3xl">🍕</span>
+      <span class="text-xs font-semibold text-gray-700 whitespace-nowrap">Pizza</span>
+    </button>
+    <button onclick="filterByCategory('indian')" data-cat="indian" class="category-pill flex-shrink-0 flex flex-col items-center gap-2 bg-white border border-gray-200 rounded-2xl px-5 py-4 shadow-sm">
+      <span class="text-3xl">🍛</span>
+      <span class="text-xs font-semibold text-gray-700 whitespace-nowrap">Indian</span>
+    </button>
+    <button onclick="filterByCategory('chinese')" data-cat="chinese" class="category-pill flex-shrink-0 flex flex-col items-center gap-2 bg-white border border-gray-200 rounded-2xl px-5 py-4 shadow-sm">
+      <span class="text-3xl">🥡</span>
+      <span class="text-xs font-semibold text-gray-700 whitespace-nowrap">Chinese</span>
+    </button>
+    <button onclick="filterByCategory('japanese')" data-cat="japanese" class="category-pill flex-shrink-0 flex flex-col items-center gap-2 bg-white border border-gray-200 rounded-2xl px-5 py-4 shadow-sm">
+      <span class="text-3xl">🍣</span>
+      <span class="text-xs font-semibold text-gray-700 whitespace-nowrap">Japanese</span>
+    </button>
+    <button onclick="filterByCategory('mexican')" data-cat="mexican" class="category-pill flex-shrink-0 flex flex-col items-center gap-2 bg-white border border-gray-200 rounded-2xl px-5 py-4 shadow-sm">
+      <span class="text-3xl">🌮</span>
+      <span class="text-xs font-semibold text-gray-700 whitespace-nowrap">Mexican</span>
+    </button>
+  </div>
+</section>
+
+<!-- ============ FEATURED RESTAURANTS ============ -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+  <div class="flex items-center justify-between mb-8">
+    <div>
+      <h2 class="text-2xl font-black text-gray-900" id="restaurantHeading">Top Restaurants Near You</h2>
+      <p class="text-gray-500 text-sm mt-1" id="restaurantSubheading">Handpicked for you today</p>
+    </div>
+    <a href="restaurants.html" class="text-tomato font-semibold text-sm hover:underline flex items-center gap-1">
+      View all
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </a>
+  </div>
+  <div id="restaurantGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  <div id="noResults" class="hidden text-center py-16">
+    <span class="text-6xl">😕</span>
+    <p class="mt-4 text-gray-500 font-medium">No restaurants found for this category.</p>
+    <button onclick="filterByCategory('all')" class="mt-4 text-tomato font-semibold hover:underline">Show all</button>
+  </div>
+</section>
+
+<!-- ============ EXPLORE FOOD ITEMS CTA ============ -->
+<section class="bg-gradient-to-br from-orange-50 to-red-50 border-y border-red-100 py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-8">
+    <div>
+      <h2 class="text-2xl font-black text-gray-900 mb-2">Browse All Food Items 🍴</h2>
+      <p class="text-gray-500">Explore dishes from all our restaurants — filter by cuisine, veg/non-veg, and more.</p>
+    </div>
+    <a href="food.html" class="flex-shrink-0 bg-tomato text-white px-8 py-3.5 rounded-xl font-bold text-sm hover:bg-tomato-dark transition-all hover:shadow-lg hover:shadow-red-200 inline-flex items-center gap-2">
+      Explore Food Items
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============ STATS STRIP ============ -->
+<section class="bg-white py-14">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+    <div>
+      <p class="text-4xl font-black text-tomato mb-1">500+</p>
+      <p class="text-gray-500 text-sm font-medium">Restaurants</p>
+    </div>
+    <div>
+      <p class="text-4xl font-black text-tomato mb-1">2M+</p>
+      <p class="text-gray-500 text-sm font-medium">Happy Customers</p>
+    </div>
+    <div>
+      <p class="text-4xl font-black text-tomato mb-1">30min</p>
+      <p class="text-gray-500 text-sm font-medium">Avg Delivery Time</p>
+    </div>
+    <div>
+      <p class="text-4xl font-black text-tomato mb-1">4.8★</p>
+      <p class="text-gray-500 text-sm font-medium">Average Rating</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+  <h2 class="text-2xl font-black text-gray-900 text-center mb-12">How Tomato works</h2>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="text-center">
+      <div class="w-20 h-20 rounded-2xl bg-red-50 flex items-center justify-center mx-auto mb-5 text-4xl shadow-sm">🔍</div>
+      <h3 class="font-bold text-gray-900 text-lg mb-2">1. Choose a Restaurant</h3>
+      <p class="text-gray-500 text-sm leading-relaxed">Browse top-rated restaurants near you. Filter by cuisine, rating, and delivery time.</p>
+    </div>
+    <div class="text-center">
+      <div class="w-20 h-20 rounded-2xl bg-orange-50 flex items-center justify-center mx-auto mb-5 text-4xl shadow-sm">🛒</div>
+      <h3 class="font-bold text-gray-900 text-lg mb-2">2. Add to Cart</h3>
+      <p class="text-gray-500 text-sm leading-relaxed">Pick your favourite dishes and add them to your cart. Customize your order as you like.</p>
+    </div>
+    <div class="text-center">
+      <div class="w-20 h-20 rounded-2xl bg-green-50 flex items-center justify-center mx-auto mb-5 text-4xl shadow-sm">🚴</div>
+      <h3 class="font-bold text-gray-900 text-lg mb-2">3. Fast Delivery</h3>
+      <p class="text-gray-500 text-sm leading-relaxed">Track your order in real-time. Our delivery partners bring it hot and fresh to your door.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer-gradient text-white pt-14 pb-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+      <div class="md:col-span-1">
+        <p class="logo-text mb-3">🍅 Tomato</p>
+        <p class="text-gray-400 text-sm leading-relaxed">India's most loved food delivery platform. Fresh food, fast delivery, every time.</p>
+        <div class="flex gap-4 mt-5">
+          <a href="#" class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-tomato transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-tomato transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-tomato transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-bold mb-4 text-sm uppercase tracking-wider text-gray-300">Company</h4>
+        <ul class="space-y-3 text-sm text-gray-400">
+          <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Press</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold mb-4 text-sm uppercase tracking-wider text-gray-300">For Foodies</h4>
+        <ul class="space-y-3 text-sm text-gray-400">
+          <li><a href="restaurants.html" class="hover:text-white transition-colors">Restaurants</a></li>
+          <li><a href="food.html" class="hover:text-white transition-colors">Food Items</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Offers & Deals</a></li>
+          <li><a href="cart.html" class="hover:text-white transition-colors">My Cart</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold mb-4 text-sm uppercase tracking-wider text-gray-300">Support</h4>
+        <ul class="space-y-3 text-sm text-gray-400">
+          <li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Partner with us</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="text-center text-gray-500 text-sm mt-8">© 2026 Tomato Food Delivery. Made with ❤️ in India.</p>
+  </div>
+</footer>
+
+<!-- ============ CART SIDEBAR ============ -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="flex items-center justify-between p-5 border-b">
+    <h3 class="font-black text-lg text-gray-900 flex items-center gap-2">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF4747" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Your Cart
+    </h3>
+    <button onclick="closeCart()" class="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center hover:bg-gray-200 transition-colors">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+  <div id="cartFooter" class="hidden border-t p-5">
+    <div class="space-y-2 mb-4 text-sm">
+      <div class="flex justify-between text-gray-600"><span>Subtotal</span><span id="cartSubtotal">₹0</span></div>
+      <div class="flex justify-between text-gray-600"><span>Delivery Fee</span><span class="text-green-600 font-medium">₹29</span></div>
+      <div class="flex justify-between font-black text-gray-900 text-base pt-2 border-t"><span>Total</span><span id="cartTotal">₹29</span></div>
+    </div>
+    <a href="cart.html" class="block w-full bg-tomato text-white text-center py-3.5 rounded-xl font-bold text-sm hover:bg-tomato-dark transition-all hover:shadow-lg">
+      Proceed to Checkout →
+    </a>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  // Render restaurant cards
+  function renderRestaurants(list) {
+    const grid = document.getElementById('restaurantGrid');
+    const noResults = document.getElementById('noResults');
+    if (!list.length) { grid.innerHTML = ''; noResults.classList.remove('hidden'); return; }
+    noResults.classList.add('hidden');
+    grid.innerHTML = list.map(r => `
+      <div class="restaurant-card bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 animate-fade" onclick="window.location='restaurant-detail.html?id=${r.id}'">
+        <div class="relative overflow-hidden h-48">
+          <img src="${r.image}" alt="${r.name}" class="w-full h-full object-cover" loading="lazy" />
+          ${r.discount ? `<div class="discount-tag">${r.discount}</div>` : ''}
+          ${!r.isOpen ? `<div class="absolute inset-0 bg-black/50 flex items-center justify-center"><span class="bg-white text-gray-800 font-bold px-4 py-1.5 rounded-full text-sm">Currently Closed</span></div>` : ''}
+          <div class="absolute top-3 right-3 flex gap-1.5">
+            ${r.tags.map(t => `<span class="bg-white/90 text-gray-700 text-xs font-bold px-2 py-1 rounded-lg backdrop-blur-sm">${t}</span>`).join('')}
+          </div>
+        </div>
+        <div class="p-4">
+          <div class="flex justify-between items-start mb-1">
+            <h3 class="font-black text-gray-900 text-lg">${r.name}</h3>
+            <span class="flex items-center gap-1 bg-green-500 text-white text-xs font-bold px-2 py-0.5 rounded-lg">
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="white" stroke="white" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              ${r.rating}
+            </span>
+          </div>
+          <p class="text-gray-500 text-sm mb-3">${r.cuisine}</p>
+          <div class="flex items-center gap-4 text-xs text-gray-500 font-medium">
+            <span class="flex items-center gap-1">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              ${r.deliveryTime}
+            </span>
+            <span class="flex items-center gap-1">
+              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              ${r.deliveryFee === 0 ? '<span class="text-green-600 font-bold">Free Delivery</span>' : `₹${r.deliveryFee} delivery`}
+            </span>
+            <span class="ml-auto text-gray-400">${r.reviews.toLocaleString()} reviews</span>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterByCategory(cat) {
+    document.querySelectorAll('.category-pill').forEach(el => el.classList.remove('active'));
+    document.querySelector(`[data-cat="${cat}"]`)?.classList.add('active');
+    const filtered = cat === 'all' ? restaurants : restaurants.filter(r => r.category === cat);
+    const heading = document.getElementById('restaurantHeading');
+    const sub = document.getElementById('restaurantSubheading');
+    if (cat === 'all') { heading.textContent = 'Top Restaurants Near You'; sub.textContent = 'Handpicked for you today'; }
+    else { heading.textContent = `${cat.charAt(0).toUpperCase()+cat.slice(1)} Restaurants`; sub.textContent = `${filtered.length} restaurants found`; }
+    renderRestaurants(filtered);
+  }
+
+  function doSearch() {
+    const q = document.getElementById('heroSearch').value.trim().toLowerCase();
+    if (!q) return;
+    window.location.href = `restaurants.html?search=${encodeURIComponent(q)}`;
+  }
+
+  // Cart sidebar
+  function openCart() {
+    document.getElementById('cartOverlay').classList.add('open');
+    document.getElementById('cartSidebar').classList.add('open');
+    renderCartSidebar();
+  }
+  function closeCart() {
+    document.getElementById('cartOverlay').classList.remove('open');
+    document.getElementById('cartSidebar').classList.remove('open');
+  }
+  function renderCartSidebar() {
+    const container = document.getElementById('cartItems');
+    const footer = document.getElementById('cartFooter');
+    if (!cart.length) {
+      container.innerHTML = `<div class="flex flex-col items-center justify-center h-full text-center py-16"><span class="text-6xl mb-4">🛒</span><p class="text-gray-500 font-medium">Your cart is empty</p><p class="text-gray-400 text-sm mt-1">Add items from a restaurant to get started</p></div>`;
+      footer.classList.add('hidden');
+      return;
+    }
+    footer.classList.remove('hidden');
+    container.innerHTML = cart.map(item => `
+      <div class="flex items-center gap-3 bg-gray-50 rounded-xl p-3">
+        <img src="${item.image}" class="w-14 h-14 rounded-lg object-cover flex-shrink-0" alt="${item.name}" />
+        <div class="flex-1 min-w-0">
+          <p class="font-semibold text-gray-900 text-sm truncate">${item.name}</p>
+          <p class="text-gray-500 text-xs">${item.restaurantName}</p>
+          <p class="text-tomato font-bold text-sm mt-0.5">₹${item.price * item.qty}</p>
+        </div>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <button class="qty-btn text-sm" onclick="removeFromCart(${item.itemId}); renderCartSidebar()">−</button>
+          <span class="qty-display text-sm">${item.qty}</span>
+          <button class="qty-btn text-sm" onclick="addToCart(${item.restaurantId}, ${item.itemId}); renderCartSidebar()">+</button>
+        </div>
+      </div>
+    `).join('');
+    const sub = getCartTotal();
+    document.getElementById('cartSubtotal').textContent = `₹${sub}`;
+    document.getElementById('cartTotal').textContent = `₹${sub + 29}`;
+  }
+
+  // Init
+  renderRestaurants(restaurants);
+</script>
+</body>
+</html>

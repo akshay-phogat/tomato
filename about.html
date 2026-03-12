@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Tomato Food Delivery</title>
+  <meta name="description" content="Learn about Tomato — India's most loved food delivery platform. Our story, mission, and values." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css" />
+  <script>tailwind.config = { theme: { extend: { colors: { tomato: '#FF4747', 'tomato-dark': '#e03333' } } } }</script>
+</head>
+<body class="bg-gray-50">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <a href="index.html" class="logo-text flex items-center gap-1">🍅 Tomato</a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="index.html" class="text-gray-600 hover:text-tomato text-sm font-medium transition-colors">Home</a>
+        <a href="restaurants.html" class="text-gray-600 hover:text-tomato text-sm font-medium transition-colors">Restaurants</a>
+        <a href="food.html" class="text-gray-600 hover:text-tomato text-sm font-medium transition-colors">Food Items</a>
+        <a href="about.html" class="font-semibold text-tomato text-sm">About Us</a>
+      </div>
+      <button onclick="openCart()" class="relative flex items-center gap-2 bg-tomato text-white px-4 py-2 rounded-xl font-semibold text-sm hover:bg-tomato-dark transition-all hover:shadow-lg hover:shadow-red-200">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        Cart
+        <span class="cart-badge absolute -top-2 -right-2 bg-white text-tomato text-xs font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-tomato" style="display:none">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero-gradient text-white py-24 text-center px-4 relative overflow-hidden">
+  <div class="absolute top-0 left-1/4 w-64 h-64 rounded-full opacity-10" style="background: radial-gradient(circle, #ff4747, transparent)"></div>
+  <div class="absolute bottom-0 right-1/4 w-48 h-48 rounded-full opacity-10" style="background: radial-gradient(circle, #ff6b35, transparent)"></div>
+  <div class="relative z-10">
+    <span class="text-6xl block mb-6">🍅</span>
+    <h1 class="text-5xl font-black mb-4" style="font-family: 'Poppins', sans-serif;">Our Story</h1>
+    <p class="text-gray-300 text-xl max-w-2xl mx-auto leading-relaxed">Bringing the joy of great food to your doorstep — one delivery at a time.</p>
+  </div>
+</div>
+
+<!-- MISSION -->
+<section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+  <div class="grid md:grid-cols-2 gap-12 items-center">
+    <div>
+      <span class="text-tomato font-bold text-sm uppercase tracking-wider">Our Mission</span>
+      <h2 class="text-3xl font-black text-gray-900 mt-2 mb-5">Food should be easy, fast, and delicious</h2>
+      <p class="text-gray-500 leading-relaxed mb-4">
+        Tomato was born out of a simple idea — everyone deserves access to great food. We started in 2020 from a small apartment in Delhi with 3 restaurant partners.
+      </p>
+      <p class="text-gray-500 leading-relaxed mb-4">
+        Today, we're India's fastest growing food delivery platform, partnering with 500+ restaurants in 20+ cities, serving over 2 million happy customers every month.
+      </p>
+      <p class="text-gray-500 leading-relaxed">
+        We believe that food connects people, cultures, and communities. Our mission is to make every meal an experience worth remembering.
+      </p>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <div class="bg-red-50 rounded-2xl p-6 text-center">
+        <p class="text-4xl font-black text-tomato">500+</p>
+        <p class="text-gray-500 text-sm mt-1 font-medium">Restaurant Partners</p>
+      </div>
+      <div class="bg-orange-50 rounded-2xl p-6 text-center">
+        <p class="text-4xl font-black text-orange-500">2M+</p>
+        <p class="text-gray-500 text-sm mt-1 font-medium">Happy Customers</p>
+      </div>
+      <div class="bg-blue-50 rounded-2xl p-6 text-center">
+        <p class="text-4xl font-black text-blue-500">20+</p>
+        <p class="text-gray-500 text-sm mt-1 font-medium">Cities Covered</p>
+      </div>
+      <div class="bg-green-50 rounded-2xl p-6 text-center">
+        <p class="text-4xl font-black text-green-500">4.8★</p>
+        <p class="text-gray-500 text-sm mt-1 font-medium">Average Rating</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="bg-white py-20">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <span class="text-tomato font-bold text-sm uppercase tracking-wider">Our Values</span>
+    <h2 class="text-3xl font-black text-gray-900 mt-2 mb-12">What we stand for</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="bg-gray-50 rounded-2xl p-8">
+        <div class="text-5xl mb-4">⚡</div>
+        <h3 class="font-black text-gray-900 text-xl mb-3">Speed</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Hot food at your door in 30 minutes or less. We don't compromise on freshness or speed.</p>
+      </div>
+      <div class="bg-gray-50 rounded-2xl p-8">
+        <div class="text-5xl mb-4">🧽</div>
+        <h3 class="font-black text-gray-900 text-xl mb-3">Hygiene</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">All our restaurant partners follow strict hygiene standards. Tamper-proof packaging on every order.</p>
+      </div>
+      <div class="bg-gray-50 rounded-2xl p-8">
+        <div class="text-5xl mb-4">❤️</div>
+        <h3 class="font-black text-gray-900 text-xl mb-3">Care</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">We care about our customers, our delivery partners, and our restaurant community equally.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+  <div class="text-center mb-12">
+    <span class="text-tomato font-bold text-sm uppercase tracking-wider">Our Team</span>
+    <h2 class="text-3xl font-black text-gray-900 mt-2">The people behind Tomato</h2>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+    <div class="text-center">
+      <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-red-400 to-orange-400 flex items-center justify-center text-3xl mx-auto mb-3">👨‍💼</div>
+      <p class="font-bold text-gray-900">Arjun Sharma</p>
+      <p class="text-xs text-gray-500 mt-0.5">Co-Founder & CEO</p>
+    </div>
+    <div class="text-center">
+      <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-400 to-purple-400 flex items-center justify-center text-3xl mx-auto mb-3">👩‍💼</div>
+      <p class="font-bold text-gray-900">Priya Verma</p>
+      <p class="text-xs text-gray-500 mt-0.5">Co-Founder & CTO</p>
+    </div>
+    <div class="text-center">
+      <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-green-400 to-teal-400 flex items-center justify-center text-3xl mx-auto mb-3">👨‍🍳</div>
+      <p class="font-bold text-gray-900">Rahul Gupta</p>
+      <p class="text-xs text-gray-500 mt-0.5">Head of Operations</p>
+    </div>
+    <div class="text-center">
+      <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-yellow-400 to-orange-400 flex items-center justify-center text-3xl mx-auto mb-3">👩‍🎨</div>
+      <p class="font-bold text-gray-900">Sneha Patel</p>
+      <p class="text-xs text-gray-500 mt-0.5">Head of Design</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="bg-gradient-to-br from-tomato to-orange-500 text-white py-20 text-center px-4">
+  <h2 class="text-3xl font-black mb-4">Ready to order?</h2>
+  <p class="text-white/80 mb-8 max-w-lg mx-auto">Join millions of food lovers who trust Tomato for their everyday meals. Fast, fresh, and fantastic.</p>
+  <a href="restaurants.html" class="inline-block bg-white text-tomato font-black px-10 py-4 rounded-2xl hover:bg-gray-100 transition-all text-sm hover:shadow-xl">
+    Order Now — It's Free!
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer-gradient text-white pt-14 pb-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+      <div>
+        <p class="logo-text mb-3">🍅 Tomato</p>
+        <p class="text-gray-400 text-sm leading-relaxed">India's most loved food delivery platform.</p>
+      </div>
+      <div>
+        <h4 class="font-bold mb-4 text-sm uppercase tracking-wider text-gray-300">Company</h4>
+        <ul class="space-y-3 text-sm text-gray-400">
+          <li><a href="about.html" class="hover:text-white transition-colors">About Us</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold mb-4 text-sm uppercase tracking-wider text-gray-300">Explore</h4>
+        <ul class="space-y-3 text-sm text-gray-400">
+          <li><a href="restaurants.html" class="hover:text-white transition-colors">Restaurants</a></li>
+          <li><a href="food.html" class="hover:text-white transition-colors">Food Items</a></li>
+          <li><a href="cart.html" class="hover:text-white transition-colors">My Cart</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold mb-4 text-sm uppercase tracking-wider text-gray-300">Legal</h4>
+        <ul class="space-y-3 text-sm text-gray-400">
+          <li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="text-center text-gray-500 text-sm mt-8">© 2026 Tomato Food Delivery. Made with ❤️ in India.</p>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="flex items-center justify-between p-5 border-b">
+    <h3 class="font-black text-lg text-gray-900">Your Cart</h3>
+    <button onclick="closeCart()" class="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center hover:bg-gray-200">
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
+  <div id="cartItems" class="flex-1 overflow-y-auto p-5 flex flex-col items-center justify-center">
+    <span class="text-5xl mb-3">🛒</span>
+    <p class="text-gray-500 font-medium">Your cart is empty</p>
+    <a href="restaurants.html" class="mt-4 text-tomato font-semibold text-sm hover:underline">Browse restaurants</a>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script>
+  window.addEventListener('scroll', () => document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 10));
+  function openCart() { document.getElementById('cartOverlay').classList.add('open'); document.getElementById('cartSidebar').classList.add('open'); }
+  function closeCart() { document.getElementById('cartOverlay').classList.remove('open'); document.getElementById('cartSidebar').classList.remove('open'); }
+</script>
+</body>
+</html>
